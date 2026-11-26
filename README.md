@@ -44,6 +44,10 @@ DSH 的托盘菜单是 Electron 主进程里的静态代码（`app.asar` 内 `li
 - 只改托盘图标的右键菜单；任务栏窗口按钮的右键菜单（Windows 的 jump list）不受影响。
 - 会写入 DSH 安装目录下的 `app.asar`。写入前把原字节存到插件目录的 `backup/`，用 `scripts/tray-restart-patch.cjs restore` 可还原。
 
+### 验证
+
+2026-11-26 在 Windows 桌面版 DSH 0.2.2-rc.5 上实测通过：托盘右键菜单为「打开应用 / 重启 DeepSeek Harness / 退出应用」；点「重启 DeepSeek Harness」后进程正常退出，数秒内拉起新实例（Web GUI 端口随之变化），无报错弹窗。
+
 ### 排查
 
 ```bash
@@ -93,6 +97,10 @@ The patch is checked once per Host start: if the menu already carries the item n
 - After install, and after every DSH upgrade, one more launch is needed before the item appears.
 - Only the tray icon's context menu changes; the taskbar button's own right-click menu (the Windows jump list) is untouched.
 - It writes to `app.asar` inside the DSH installation directory. The original bytes are saved to `backup/` first, and `scripts/tray-restart-patch.cjs restore` puts them back.
+
+### Verified
+
+Tested on 2026-11-26 with DSH desktop 0.2.2-rc.5 on Windows: the tray context menu reads Open application / Restart DeepSeek Harness / Quit application. Choosing Restart quits the app and a new instance comes up within a few seconds (the Web GUI port changes), with no error dialog.
 
 ### Troubleshooting
 
