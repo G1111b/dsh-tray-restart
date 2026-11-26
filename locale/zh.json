@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "任务栏重启按钮",
+    "description": "在 DeepSeek Harness 的托盘图标右键菜单里加入“重启 DeepSeek Harness”，一键重启整个桌面应用；DSH 升级覆盖后会在下次启动时自动补回。",
+    "detail": "docs/DETAIL.md"
+  }
+}

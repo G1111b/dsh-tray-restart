@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tray restart button",
+    "description": "Adds a Restart item to the DeepSeek Harness tray menu, restarting the whole desktop app in one click, and re-applies itself after a DSH upgrade overwrites the menu.",
+    "detail": "docs/DETAIL.md"
+  }
+}
